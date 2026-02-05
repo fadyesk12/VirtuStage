@@ -6,28 +6,34 @@ EditorUserSettings:
   serializedVersion: 4
   m_ConfigSettings:
     RecentlyUsedSceneGuid-0:
-      value: 0006525406000b5d0e0b0a7a14740e44131519727d2a713575711862b3e26d6b
-      flags: 0
-    RecentlyUsedSceneGuid-1:
-      value: 5a5757560101590a5d0c0e24427b5d44434e4c7a7b7a23677f2b4565b7b5353a
-      flags: 0
-    RecentlyUsedSceneGuid-2:
-      value: 0600015003055e08555c092743715b444715492b7878256075704f67e6e2673e
-      flags: 0
-    RecentlyUsedSceneGuid-3:
-      value: 070604515c065f09585c0f2744760944134f4d7d7d7b7536742d4f67b3b6633c
-      flags: 0
-    RecentlyUsedSceneGuid-4:
-      value: 5307055e500458080c585f20447b0a444f154d73747020662f2a1831b5b56d6c
-      flags: 0
-    RecentlyUsedSceneGuid-5:
       value: 01540556570c0f5e5e0a0f2447730c44144e197a747172627c2c4465b2b0673a
       flags: 0
-    RecentlyUsedSceneGuid-6:
+    RecentlyUsedSceneGuid-1:
       value: 06505553540c5e0a5a5b547648275e444215487d75787631757b1c64bbb3646d
       flags: 0
-    RecentlyUsedSceneGuid-7:
+    RecentlyUsedSceneGuid-2:
       value: 5a0205025d53085d5f0b0e7a14275e44174f4e787c2b23662b2b4c35b2b16468
+      flags: 0
+    RecentlyUsedSceneGuid-3:
+      value: 5a5757560101590a5d0c0e24427b5d44434e4c7a7b7a23677f2b4565b7b5353a
+      flags: 0
+    RecentlyUsedSceneGuid-4:
+      value: 5054070557530d0d5e560a2714210844144f482b2e7a7e642c7e1867b0b6633d
+      flags: 0
+    RecentlyUsedSceneGuid-5:
+      value: 5501525f07505c090e5d5b7648750d441215487a7f2b7735297f4867e3b5606f
+      flags: 0
+    RecentlyUsedSceneGuid-6:
+      value: 5457045404055a080e0a5e77417a0d44124f19292d7174327d7b1c6be6e56139
+      flags: 0
+    RecentlyUsedSceneGuid-7:
+      value: 0550510403005e5955560f2349750d444e4f49297b7876642e784464b2e66468
+      flags: 0
+    RecentlyUsedSceneGuid-8:
+      value: 5153005051510a035d570f2146260c44434e4a7c29787f652c7f1f66e7b6373b
+      flags: 0
+    RecentlyUsedSceneGuid-9:
+      value: 06070c5e070d500e0b0c59241120094444151d782d7c22617b7e4a65e1b4643e
       flags: 0
     vcSharedLogLevel:
       value: 0d5e400f0650

@@ -15,7 +15,7 @@ public class ChatRequest
 [Serializable]
 public class Message
 {
-    public string role;    // "system", "user", or "assistant"
+    public string role;
     public string content;
 }
 
@@ -39,15 +39,20 @@ public class OpenAIChatbot : MonoBehaviour
 
     // Conversation history
     private List<Message> conversationHistory = new List<Message>();
-
+    private string job;
     void Start()
     {
+        job = VRMenuController.SelectedJob;
+        Debug.Log("Selected job in loaded scene: " + job);
+        
+
         // Add a system prompt at start
         conversationHistory.Add(new Message
         {
             role = "system",
-            content = "You are holding a tech interview with the user. Ask about their education and past work experience."
+            content = "You are holding an interview with the user who is applying for the role of " + job + ". Ask about their education and past work experience."
         });
+        Debug.Log(conversationHistory[0].content);
     }
 
     public async Task<string> SendMessageToChatbot(string userText)

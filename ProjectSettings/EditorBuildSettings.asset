@@ -4,7 +4,22 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/MainMenuScene.unity
+    guid: 2b464dc809cc6e345926e095a6b5e6cc
+  - enabled: 1
+    path: Assets/Scenes/AvatarTestScene.unity
+    guid: 931d8faf2eb8dda4a8620ce6fb1f0100
+  - enabled: 1
+    path: Assets/Scenes/NetworkTestScene.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
+    path: Assets/Scenes/StageScene.unity
+    guid: 7f02a033cd251924d8aca92b02a8de5a
+  - enabled: 1
+    path: Assets/Scenes/InterviewScene.unity
+    guid: e688b895fb5fac642be2a4d16776c40f
   m_configObjects:
     com.unity.xr.arfoundation.simulation_settings: {fileID: 11400000, guid: 3c2acce001e9bad4e80dd5acadd62f5c, type: 2}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 9984d8b845da348418e11d928051227f, type: 2}

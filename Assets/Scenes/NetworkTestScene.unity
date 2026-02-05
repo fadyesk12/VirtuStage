@@ -3137,6 +3137,7 @@ GameObject:
   - component: {fileID: 1879347758}
   - component: {fileID: 1879347757}
   - component: {fileID: 1879347756}
+  - component: {fileID: 1879347760}
   m_Layer: 0
   m_Name: PipelineHandler
   m_TagString: Untagged
@@ -3171,7 +3172,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a16a0656017ef2448bc8bbc55f08e58d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  openAIKey: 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
+  openAIKey: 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
 --- !u!114 &1879347758
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3184,7 +3185,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a3bb8cbe6c85c3c4ea19df328c33de1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  apiKey: 9d5708049edc69f9e113c8a0b28d57c2683895a6
+  apiKey: f4596eecc1f0aec23325fcb2c75495f1564e24cb
   encoding: linear16
   sampleRate: 16000
   channels: 1
@@ -3204,6 +3205,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1879347760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1879347755}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0620f1d1da4990f46a41d2af2a279f6f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  wsUrl: ws://192.168.0.165:8081/audio
+  sampleRate: 16000
+  channels: 1
 --- !u!1 &2045635182
 GameObject:
   m_ObjectHideFlags: 0

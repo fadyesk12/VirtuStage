@@ -12,7 +12,7 @@ public class MicToDeepgram : MonoBehaviour
     [SerializeField] private string encoding = "linear16";
     [SerializeField] private int sampleRate = 16000;
     [SerializeField] private int channels = 1;
-    [SerializeField] private float realtimeResolution = 0.02f; // 20 ms per chunk
+    [SerializeField] private float realtimeResolution = 0.02f;
 
     private WebSocket ws;
     private AudioClip micClip;
@@ -21,6 +21,7 @@ public class MicToDeepgram : MonoBehaviour
     private bool wsReady = false;
 
     private Queue<byte[]> audioQueue = new Queue<byte[]>();
+    private Queue<byte[]> recordingQueue = new Queue<byte[]>();
     private void Start()
     {
         initializeDeepgramConnection();
@@ -123,6 +124,7 @@ public class MicToDeepgram : MonoBehaviour
 
         byte[] pcm16 = FloatToPCM16(samples);
         audioQueue.Enqueue(pcm16);
+        recordingQueue.Enqueue(pcm16);
     }
 
     private byte[] FloatToPCM16(float[] samples)
@@ -137,6 +139,12 @@ public class MicToDeepgram : MonoBehaviour
         }
         return pcm16;
     }
+
+    public Queue<byte[]> GetAudioQueue()
+    {
+        return recordingQueue;
+    }
+
 
     private async void OnApplicationQuit()
     {

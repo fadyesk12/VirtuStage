@@ -12,7 +12,9 @@ public class ElevenLabsTTS : MonoBehaviour
     [SerializeField] private string voiceId = "21m00Tcm4TlvDq8ikWAM";
 
     private WebSocket ws;
-    private AudioSource audioSource;
+
+    [Header("AudioPlayer")]
+    public AudioSource audioSource;
 
     private const int sampleRate = 16000;
     private const int channels = 1;
@@ -25,23 +27,21 @@ public class ElevenLabsTTS : MonoBehaviour
 
     [SerializeField] private bool verboseLogs = false;
 
-    private const int minBufferedForStart = sampleRate / 5; // ~200ms
+    private const int minBufferedForStart = sampleRate / 5;
 
-    // EOS & main-thread marshaling
     private volatile bool gotFinal = false;
     private volatile bool requestPlay = false;
     private volatile bool requestStop = false;
 
-    // tiny grace so tails don’t get cut if there’s a zero chunk at the very end
     private volatile int tailSilenceFrames = 0;
-    private const int tailSilenceFramesThreshold = 2; // ~2 audio callbacks
+    private const int tailSilenceFramesThreshold = 2;
 
     private void Awake()
     {
-        audioSource = gameObject.AddComponent<AudioSource>();
+        //audioSource = gameObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
-        audioSource.loop = false;          // <-- do NOT loop; we stop explicitly
-        audioSource.spatialBlend = 0f;     // 2D
+        audioSource.loop = false;
+        audioSource.spatialBlend = 0f;
         audioSource.volume = 1f;
 
         System.Net.ServicePointManager.SecurityProtocol = System.Net.SecurityProtocolType.Tls12;
@@ -53,7 +53,6 @@ public class ElevenLabsTTS : MonoBehaviour
 #if !UNITY_WEBGL || UNITY_EDITOR
         ws?.DispatchMessageQueue();
 #endif
-        // act on flags ONLY on main thread
         if (requestPlay)
         {
             requestPlay = false;
@@ -119,7 +118,6 @@ public class ElevenLabsTTS : MonoBehaviour
                 var samples = DecodeBest(payload);
                 lock (queueLock) { for (int i = 0; i < samples.Length; i++) sampleQueue.Enqueue(samples[i]); }
 
-                // Only ask main thread to start once buffer is ready
                 if (GetBufferedCount() >= minBufferedForStart) requestPlay = true;
             }
 
@@ -141,7 +139,7 @@ public class ElevenLabsTTS : MonoBehaviour
     {
         if (!clipInitialized)
         {
-            int lengthSamples = sampleRate * 300; // 5 minutes virtual
+            int lengthSamples = sampleRate * 300;
             streamingClip = AudioClip.Create(
                 "TTSStream",
                 lengthSamples,
@@ -167,10 +165,9 @@ public class ElevenLabsTTS : MonoBehaviour
                 data[i++] = sampleQueue.Dequeue();
         }
 
-        // pad with silence
+        //pad with silence
         for (; i < needed; i++) data[i] = 0f;
 
-        // If we’ve seen final AND the buffer is empty for a couple callbacks, request a stop on main thread.
         if (gotFinal)
         {
             if (GetBufferedCount() == 0)
@@ -186,9 +183,7 @@ public class ElevenLabsTTS : MonoBehaviour
         }
     }
 
-    private void OnAudioSetPosition(int newPosition) { /* streaming */ }
-
-    // -------- decoding (no probing/clearing) --------
+    private void OnAudioSetPosition(int newPosition) { }
 
     private float[] DecodeBest(byte[] bytes)
     {
@@ -238,7 +233,6 @@ public class ElevenLabsTTS : MonoBehaviour
         return (float)(sum / Math.Max(1, n));
     }
 
-    // -------- DTOs --------
     [Serializable] private class StartMessage { public string text; public VoiceSettings voice_settings; public string xi_api_key; }
     [Serializable] private class VoiceSettings { public float speed, stability, similarity_boost; }
     [Serializable] private class ChunkMessage { public string text; public bool try_trigger_generation; }
