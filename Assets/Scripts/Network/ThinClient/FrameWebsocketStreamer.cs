@@ -15,7 +15,7 @@ public class FrameWebSocketStreamer : MonoBehaviour
     [Range(40, 90)] public int jpgQuality = 70;
 
     [Header("WebSocket")]
-    public string wsUrl = "ws://192.168.0.165:8080/frames";
+    public string wsBaseUrl = "ws://192.168.0.165:8082";
     public int framesPerBatch = 30;
 
     private Camera cam;
@@ -50,7 +50,27 @@ public class FrameWebSocketStreamer : MonoBehaviour
 
         readTex = new Texture2D(width, height, TextureFormat.RGB24, false);
 
-        ws = new WebSocket(wsUrl);
+        InitializeWebSocket();
+    }
+
+    private async void InitializeWebSocket()
+    {
+        float elapsed = 0f;
+        float timeout = 5f;
+
+        while (string.IsNullOrEmpty(VRSessionContext.SessionId) && elapsed < timeout)
+        {
+            elapsed += Time.deltaTime;
+            await System.Threading.Tasks.Task.Yield();
+        }
+
+        if (string.IsNullOrEmpty(VRSessionContext.SessionId))
+        {
+            Debug.LogError("VR session ID is not available. Frame websocket will not connect.");
+            return;
+        }
+
+        ws = new WebSocket($"{wsBaseUrl}/ws/vr/frames/{VRSessionContext.SessionId}");
 
         ws.OnOpen += () =>
         {

@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using TMPro;
-
+using UnityEngine.Android;
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -48,6 +48,10 @@ public class VRMenuController : MonoBehaviour
 
         if (mainMenuPanel != null) mainMenuPanel.SetActive(true);
         if (interviewMenuPanel != null) interviewMenuPanel.SetActive(false);
+        if (!Permission.HasUserAuthorizedPermission(Permission.Microphone))
+        {
+            Permission.RequestUserPermission(Permission.Microphone);
+        }
     }
 
     public void QuitApp()

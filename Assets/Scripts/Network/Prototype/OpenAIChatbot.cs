@@ -37,7 +37,6 @@ public class OpenAIChatbot : MonoBehaviour
     [SerializeField] private string openAIKey = "sk-your_openai_key_here";
     private const string ChatEndpoint = "https://api.openai.com/v1/chat/completions";
 
-    // Conversation history
     private List<Message> conversationHistory = new List<Message>();
     private string job;
     void Start()
@@ -46,18 +45,16 @@ public class OpenAIChatbot : MonoBehaviour
         Debug.Log("Selected job in loaded scene: " + job);
         
 
-        // Add a system prompt at start
         conversationHistory.Add(new Message
         {
             role = "system",
-            content = "You are holding an interview with the user who is applying for the role of " + job + ". Ask about their education and past work experience."
+            content = "You are holding an interview with the user who is applying for the role of " + job + ". Ask about their education and past work experience. if the user says anything unrelated to the " + job +" interview ask the user to stick to the topic"
         });
         Debug.Log(conversationHistory[0].content);
     }
 
     public async Task<string> SendMessageToChatbot(string userText)
     {
-        // Add user's message to conversation history
         conversationHistory.Add(new Message { role = "user", content = userText });
 
         ChatRequest requestData = new ChatRequest
@@ -91,7 +88,6 @@ public class OpenAIChatbot : MonoBehaviour
             if (response.choices != null && response.choices.Length > 0)
             {
                 string assistantReply = response.choices[0].message.content;
-                // Add assistant reply to conversation history
                 conversationHistory.Add(new Message { role = "assistant", content = assistantReply });
                 return assistantReply;
             }

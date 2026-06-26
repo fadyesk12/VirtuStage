@@ -9,9 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenuScene.unity
     guid: 2b464dc809cc6e345926e095a6b5e6cc
   - enabled: 1
-    path: Assets/Scenes/AvatarTestScene.unity
-    guid: 931d8faf2eb8dda4a8620ce6fb1f0100
-  - enabled: 1
     path: Assets/Scenes/NetworkTestScene.unity
     guid: 9fc0d4010bbf28b4594072e72b8655ab
   - enabled: 1
